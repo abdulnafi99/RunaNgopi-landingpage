@@ -249,7 +249,7 @@ export function InteractiveLogo3D() {
                 <br />3 Jam Servis Penuh
               </p>
               <p className="mt-2 font-display text-lg font-semibold text-[#E6D5B8] tabular-nums">
-                RM143 — RM700
+                RM137 — RM700
               </p>
               <p className="mt-1 text-xs font-medium text-white/80 tabular-nums">
                 {CONTACT.phoneDisplay}

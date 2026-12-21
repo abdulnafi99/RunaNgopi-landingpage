@@ -77,7 +77,7 @@ export function PosterModal({ isOpen, onClose }: PosterModalProps) {
         <div className="overflow-auto rounded-md">
           <img
             src={FLYER_IMAGE_PATH}
-            alt="Poster rasmi pakej RumaNgopi memaparkan pakej Basic RM143, Standard RM437 dan Premium RM700"
+            alt="Poster rasmi pakej RumaNgopi memaparkan pakej Basic RM137, Standard RM431 dan Premium RM700"
             referrerPolicy="no-referrer"
             onClick={() => setZoomed((prev) => !prev)}
             className={`h-auto cursor-zoom-in rounded-md object-contain transition-transform duration-200 ease-out origin-top-left ${

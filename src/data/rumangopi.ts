@@ -16,7 +16,7 @@ export interface CoffeePackage {
   drinks: PackageDrink[];
 }
 
-export const FLYER_IMAGE_PATH = '/assets/aistudio/IMG-20261220-WA0016_8b385723.jpg';
+export const FLYER_IMAGE_PATH = '/assets/aistudio/IMG-20261221-WA0018_f045c96e.jpg';
 export const LOGO_IMAGE_PATH = '/assets/aistudio/IMG-20261121-WA0015_256f80fb.jpg';
 
 export const CONTACT = {
@@ -34,8 +34,8 @@ export const PACKAGES: CoffeePackage[] = [
     name: 'BASIC',
     label: 'Pakej Basic',
     pax: 50,
-    price: 143,
-    perCup: (143 / 50).toFixed(2),
+    price: 137,
+    perCup: (137 / 50).toFixed(2),
     idealFor: 'Majlis kecil, jamuan pejabat atau kenduri ringkas',
     summary: 'Pilihan paling jimat untuk menghidangkan kopi sejuk dan minuman kegemaran tetamu.',
     drinks: [
@@ -50,8 +50,8 @@ export const PACKAGES: CoffeePackage[] = [
     name: 'STANDARD',
     label: 'Pakej Standard',
     pax: 150,
-    price: 437,
-    perCup: (437 / 150).toFixed(2),
+    price: 431,
+    perCup: (431 / 150).toFixed(2),
     isBestSeller: true,
     idealFor: 'Majlis pertunangan, hari jadi, rumah terbuka & korporat',
     summary: 'Pakej paling laris dengan dua pilihan espresso berbeza serta minuman klasik ramai peminat.',

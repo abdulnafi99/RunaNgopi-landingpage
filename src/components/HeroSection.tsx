@@ -127,13 +127,13 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
                         RumaNgopi
                       </p>
                       <p className="mt-2 text-sm text-walnut">
-                        Basic 50 Pax RM143 · Standard 150 Pax RM437 · Premium 200 Pax RM700
+                        Basic 50 Pax RM137 · Standard 150 Pax RM431 · Premium 200 Pax RM700
                       </p>
                     </div>
                   ) : (
                     <img
                       src={FLYER_IMAGE_PATH}
-                      alt="Poster pakej RumaNgopi: Basic 50 pax RM143, Standard 150 pax RM437, Premium 200 pax RM700"
+                      alt="Poster pakej RumaNgopi: Basic 50 pax RM137, Standard 150 pax RM431, Premium 200 pax RM700"
                       referrerPolicy="no-referrer"
                       onError={() => setImageError(true)}
                       className="h-full max-h-[460px] w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02] lg:max-h-none"
@@ -165,7 +165,7 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
           <div className="mt-12 grid grid-cols-2 gap-y-6 border-t border-rule pt-8 sm:grid-cols-4 sm:gap-x-8">
             <div>
               <p className="font-display text-2xl font-semibold text-espresso-dark tabular-nums sm:text-3xl">
-                RM143
+                RM137
               </p>
               <p className="mt-1 text-xs sm:text-sm text-walnut">
                 Pakej permulaan untuk 50 pax
