@@ -1,0 +1,6 @@
+{
+  "name": "RumaNgopi — Servis Coffee Cart & Booth Barista",
+  "description": "Tempah booth kopi RumaNgopi lengkap dengan 2 barista dan 3 jam servis untuk majlis di Perak, Penang & Kulim. Pakej bermula RM143 untuk 50 hingga 200 pax.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
