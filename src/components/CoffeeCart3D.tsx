@@ -5,10 +5,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RotateCw } from 'lucide-react';
 import { buildCoffeeCart } from './three/buildCoffeeCart';
 
+import {
+  CART_BACK_PHOTO_PATH,
+  CART_FRONT_PHOTO_PATH,
+} from './three/cartTextures';
+
 type CameraPreset = 'front' | 'back';
 
-const FRONT_PHOTO = '/assets/aistudio/IMG-20261221-WA0019_c6b3750a.jpg';
-const BACK_PHOTO = '/assets/aistudio/IMG-20261221-WA0020_2065aaf4.jpg';
+const FRONT_PHOTO = CART_FRONT_PHOTO_PATH;
+const BACK_PHOTO = CART_BACK_PHOTO_PATH;
 
 // Pre-allocated vectors for zero-GC animation ticks
 const _targetPos = new THREE.Vector3();
@@ -110,7 +115,7 @@ export function CoffeeCart3D() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const bgHex = 0x0a0a0a;
+    const bgHex = 0xefece4;
     scene.background = new THREE.Color(bgHex);
     scene.fog = new THREE.Fog(bgHex, 6.2, 12);
 
@@ -134,7 +139,7 @@ export function CoffeeCart3D() {
     controls.update();
 
     // Warm/cool 3-point studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xf6f8fc, 0x26221e, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xf6f8fc, 0xd8cfc1, 0.92);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff4e2, 1.85);
@@ -158,9 +163,9 @@ export function CoffeeCart3D() {
     // Subtle studio floor receiving soft key shadow
     const floorGeo = new THREE.CircleGeometry(4.5, 48);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x141414,
-      roughness: 0.88,
-      metalness: 0.04,
+      color: 0xe6e1d7,
+      roughness: 0.92,
+      metalness: 0.0,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
@@ -170,7 +175,11 @@ export function CoffeeCart3D() {
 
     // Build faithful composite 3D RumaNgopi folding booth cart
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-    const cart = buildCoffeeCart(maxAnisotropy);
+    const cart = buildCoffeeCart(maxAnisotropy, () => {
+      if (!disposed) {
+        triggerRenderRef.current();
+      }
+    });
     scene.add(cart.root);
 
     if (!isSoftwareGl) {
@@ -391,7 +400,7 @@ export function CoffeeCart3D() {
   return (
     <div className="flex flex-1 flex-col">
       {/* Unobstructed 3D Canvas Stage */}
-      <div className="relative min-h-[300px] w-full flex-1 overflow-hidden rounded-md bg-[#0A0A0A] sm:min-h-[340px]">
+      <div className="relative min-h-[300px] w-full flex-1 overflow-hidden rounded-md bg-[#EFECE4] sm:min-h-[340px]">
         <div ref={mountRef} className="absolute inset-0" />
       </div>
 

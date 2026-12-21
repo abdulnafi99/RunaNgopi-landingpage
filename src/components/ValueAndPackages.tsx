@@ -6,6 +6,7 @@ import {
   PACKAGES,
   VALUE_POINTS,
 } from '../data/rumangopi';
+import { CoffeeCart3D } from './CoffeeCart3D';
 import { Reveal } from './Reveal';
 
 interface ValueAndPackagesProps {
@@ -220,34 +221,37 @@ export function ValueAndPackages({
             })}
           </div>
 
-          {/* Note & Included Perks Strip */}
+          {/* Note, Included Perks & Interactive 3D Booth Showcase */}
           <Reveal delayMs={120}>
             <div className="mt-10 rounded-lg border border-rule bg-surface p-6 sm:p-8">
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-                <div className="lg:col-span-4">
-                  <p className="font-display text-xl font-semibold text-espresso-dark">
-                    Setiap Pakej Termasuk
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-walnut">
-                    Harga pakej adalah berdasarkan menu minuman yang dipilih. Tiada caj
-                    tambahan untuk tiga kemudahan utama ini.
-                  </p>
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+                <div className="flex flex-col justify-between lg:col-span-5">
+                  <div>
+                    <p className="font-display text-2xl font-semibold text-espresso-dark">
+                      Setiap Pakej Termasuk
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-walnut">
+                      Harga pakej adalah berdasarkan menu minuman yang dipilih. Tiada caj
+                      tambahan untuk tiga kemudahan utama ini.
+                    </p>
+                  </div>
+
+                  <div className="mt-6 divide-y divide-rule border-t border-rule">
+                    {INCLUDED_ITEMS.map((item) => (
+                      <div key={item.title} className="py-4 first:pt-4 last:pb-0">
+                        <h3 className="text-sm font-semibold text-espresso-dark">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-walnut">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-3 lg:col-span-8">
-                  {INCLUDED_ITEMS.map((item) => (
-                    <div
-                      key={item.title}
-                      className="border-t border-rule pt-4 sm:border-t-0 sm:pt-0"
-                    >
-                      <h3 className="text-sm font-semibold text-espresso-dark">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-walnut">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
+                <div className="flex flex-col lg:col-span-7">
+                  <CoffeeCart3D />
                 </div>
               </div>
             </div>

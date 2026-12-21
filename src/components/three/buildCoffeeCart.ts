@@ -22,7 +22,10 @@ export interface CoffeeCartAssembly {
  *  - 4 brushed stainless steel interior butt hinges (visible from rear photo)
  *  - Grounded flush at y = 0 with a soft radial contact shadow
  */
-export function buildCoffeeCart(maxAnisotropy: number): CoffeeCartAssembly {
+export function buildCoffeeCart(
+  maxAnisotropy: number,
+  onDecalLoaded?: () => void
+): CoffeeCartAssembly {
   const root = new THREE.Group();
   root.name = 'rumangopi_booth_cart';
 
@@ -104,7 +107,7 @@ export function buildCoffeeCart(maxAnisotropy: number): CoffeeCartAssembly {
     })
   );
 
-  const decalTexture = trackTex(createFrontDecalTexture(maxAnisotropy));
+  const decalTexture = trackTex(createFrontDecalTexture(maxAnisotropy, onDecalLoaded));
   const decalMat = trackMat(
     new THREE.MeshStandardMaterial({
       map: decalTexture,
@@ -154,11 +157,11 @@ export function buildCoffeeCart(maxAnisotropy: number): CoffeeCartAssembly {
   frontMesh.receiveShadow = true;
   root.add(frontMesh);
 
-  // 2. FRONT GRAPHIC DECAL ("Ruma ngopi" barista cat)
-  const decalGeo = trackGeo(new THREE.PlaneGeometry(0.8, 0.8));
+  // 2. FRONT GRAPHIC DECAL (exact extracted "Ruma ngopi" barista cat print from photo)
+  const decalGeo = trackGeo(new THREE.PlaneGeometry(0.68, 0.68));
   const decalMesh = new THREE.Mesh(decalGeo, decalMat);
   decalMesh.name = 'front_logo_decal';
-  decalMesh.position.set(0, 0.44, D / 2 + 0.0045);
+  decalMesh.position.set(0.01, 0.45, D / 2 + 0.0045);
   root.add(decalMesh);
 
   // 3. LEFT & RIGHT SIDE PANELS (curved arch bottom cutout matching back photo!)
