@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDownRight, Expand } from 'lucide-react';
 import { FLYER_IMAGE_PATH, FREE_TRANSPORT_AREAS } from '../data/rumangopi';
-import { InteractiveLogo3D } from './InteractiveLogo3D';
+import { CoffeeCart3D } from './CoffeeCart3D';
 import { Reveal } from './Reveal';
 
 interface HeroSectionProps {
@@ -83,7 +83,7 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
                         : 'text-walnut hover:text-espresso-dark'
                     }`}
                   >
-                    Logo 3D
+                    Meja 3D
                   </button>
                   <button
                     type="button"
@@ -111,8 +111,8 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
               </div>
 
               {stageView === 'logo' ? (
-                <div className="flex flex-1 items-center justify-center rounded-md bg-canvas/85 px-4 py-4">
-                  <InteractiveLogo3D />
+                <div className="flex flex-1 flex-col rounded-md">
+                  <CoffeeCart3D />
                 </div>
               ) : (
                 <button
@@ -145,7 +145,7 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
               <div className="mt-3 flex items-center justify-between gap-3 px-0.5 text-xs text-walnut">
                 <span>
                   {stageView === 'logo'
-                    ? 'Logo rasmi RumaNgopi · BY MRFYQ4H._'
+                    ? 'Seret untuk pusing 360° · Meja booth RumaNgopi'
                     : 'Poster rasmi pakej & menu minuman'}
                 </span>
                 <button
@@ -153,7 +153,7 @@ export function HeroSection({ onOpenPoster }: HeroSectionProps) {
                   onClick={() => setStageView(stageView === 'logo' ? 'poster' : 'logo')}
                   className="tap-press font-semibold text-olive underline underline-offset-4 hover:text-espresso-dark whitespace-nowrap shrink-0"
                 >
-                  {stageView === 'logo' ? 'Tengok Poster' : 'Tengok Logo 3D'}
+                  {stageView === 'logo' ? 'Tengok Poster' : 'Tengok Meja 3D'}
                 </button>
               </div>
             </div>
